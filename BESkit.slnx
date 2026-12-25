@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/BESkit.Cli/BESkit.Cli.csproj" />
+  <Project Path="src/BESkit.Desktop/BESkit.Desktop.csproj" />
+</Solution>

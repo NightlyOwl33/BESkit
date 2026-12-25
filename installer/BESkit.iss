@@ -1,4 +1,4 @@
-#define AppVersion "4.3.0"
+#define AppVersion "4.4.0"
 [Setup]
 AppId=BESkit.Desktop
 AppName=BESkit

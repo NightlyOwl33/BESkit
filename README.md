@@ -4,7 +4,7 @@ Windows CLI prototype, C# / .NET 10. Requires .NET 10 SDK for installation, Wind
 Extract ZIP, open PowerShell in extracted folder and run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
 Open a new PowerShell window. Examples:
@@ -58,7 +58,7 @@ beskit video-compress input.mp4 output.mp4
 beskit workflow workflow.example.json --dry-run
 beskit revit-cache 2025
 . "$env:LOCALAPPDATA\BESkit\completion.ps1"
-.\smoke-test.ps1
+.\tests\smoke-test.ps1
 ```
 
 Workflows are JSON arrays of command argument arrays, use the current working directory, and preserve each command's confirmation behavior. They are not transactional. Completion is opt-in; dot-source the installed completion script in your PowerShell profile for persistence. Revit cache inspection is read-only to protect unsynchronized changes. Existing clean and empty operations still permanently delete after confirmation; rename has no automatic undo and replace uses manual backups. Dry-run is not an offline mode for read-only network commands. English UI only; no automatic updater or plugin loading yet. No Windows compilation or runtime testing was performed in the authoring environment. The smoke test is supplied for local execution.
@@ -195,7 +195,7 @@ Supported direct file commands now offer an optional editable filter screen in t
 - No Windows runtime or SDK test was performed in the authoring environment.
 
 ## 4.0.0 Desktop preview
-Install with install.ps1; launch `beskit gui [directory]`. WPF browser supports directory navigation, search, sorting and extended selection. Selection is visual only; CLI operations use their own patterns and filters. Catalog and parameter definitions come from the CLI. Reviewed commands support asynchronous dry-run output; actual operations open a console and retain its confirmation rules. No GUI-only execution or shared library refactor yet. No Windows compilation performed.
+Install with scripts/install.ps1; launch `beskit gui [directory]`. WPF browser supports directory navigation, search, sorting and extended selection. Selection is visual only; CLI operations use their own patterns and filters. Catalog and parameter definitions come from the CLI. Reviewed commands support asynchronous dry-run output; actual operations open a console and retain its confirmation rules. No GUI-only execution or shared library refactor yet. No Windows compilation performed.
 
-## 4.3.0 distribution
-Use one public repository named BESkit. The release workflow uses GITHUB_REPOSITORY for both the update feed and release destination, and the built-in GITHUB_TOKEN with contents: write. No custom secret or repository variable is needed. Push tag v4.3.0 to publish after successful Windows build and smoke test. Manual workflow runs produce artifacts only. Local installer build: `./build-installer.ps1 -ReleaseRepository OWNER/BESkit`. Explorer integration uses the classic context menu. The installer is unsigned; SHA-256 verifies integrity, not publisher identity. Windows build remains unverified.
+## 4.4.0 distribution
+Use one public repository named BESkit. The release workflow uses GITHUB_REPOSITORY for both the update feed and release destination, and the built-in GITHUB_TOKEN with contents: write. No custom secret or repository variable is needed. Push tag v4.4.0 to publish after successful Windows build and smoke test. Manual workflow runs produce artifacts only. Local installer build: `./scripts/build-installer.ps1 -ReleaseRepository OWNER/BESkit`. Explorer integration uses the classic context menu. The installer is unsigned; SHA-256 verifies integrity, not publisher identity. Windows build remains unverified.
